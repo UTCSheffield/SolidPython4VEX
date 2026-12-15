@@ -1,0 +1,124 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                     SWING ARM QUICK REFERENCE CARD                         ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+IMPORT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+from examples.swing_arm import SwingArm
+
+BASIC USAGE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+arm = SwingArm()                    # Create default arm
+arm.render("output.scad")           # Export to OpenSCAD
+print(arm.bom_csv())                # Print bill of materials
+
+CUSTOMIZATION PARAMETERS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+upright_type="C_1x2x35"             # Vertical beam: C_1x2x25, C_1x2x35,
+                                    # C_1x3x35, C_1x5x25, C_1x5x35, U_2x2x20
+
+arm_type="C_1x5x35"                 # Horizontal beam: same options as upright
+
+motor_gear="12T"                    # Motor gear: 12T, 24T, 36T, 48T, 60T, 84T
+
+upright_gear="36T"                  # Upright gear: 12T, 24T, 36T, 48T, 60T, 84T
+
+rotation_angle=0                    # Arm angle: 0 (lowest) to 90 (highest)
+
+motor_side="left"                   # Motor position: "left" or "right"
+
+include_base=True                   # Mounting platform: True or False
+
+QUICK EXAMPLES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Default (at rest):
+  arm = SwingArm()
+  arm.render("swing_arm.scad")
+
+Compact intake:
+  arm = SwingArm(upright_type="C_1x2x25", arm_type="C_1x2x25")
+  arm.render("compact.scad")
+
+Heavy lift (5:1 torque):
+  arm = SwingArm(upright_type="C_1x5x35", arm_type="C_1x5x35", upright_gear="60T")
+  arm.render("lift.scad")
+
+At max height:
+  arm = SwingArm(rotation_angle=90)
+  arm.render("extended.scad")
+
+U-channel design:
+  arm = SwingArm(upright_type="U_2x2x20", arm_type="U_2x2x20")
+  arm.render("u_channel.scad")
+
+METHODS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+arm.render(path)                    # Export to OpenSCAD file
+arm.bom_csv()                       # Get CSV bill of materials
+arm.get_max_height()                # Get max reach height (inches)
+arm.get_tip_height_at_angle(deg)   # Get tip height at angle (inches)
+arm.get_tip_reach_at_angle(deg)    # Get tip horizontal reach (inches)
+arm.set_arm_angle(deg)              # Rotate arm to angle
+
+GEAR RATIOS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+12T → 24T = 2:1   (Fast, low torque)
+12T → 36T = 3:1   (Balanced) [DEFAULT]
+12T → 60T = 5:1   (Slow, high torque)
+36T → 36T = 1:1   (Fastest, least torque)
+
+BEAM SIZES (Approximate Heights)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+C_1x2x25 = ~31.75 inches  (25 holes, standard VEX)
+C_1x2x35 = ~44.45 inches  (35 holes, standard reach)
+C_1x3x35 = ~44.45 inches  (35 holes, 3" wide)
+C_1x5x25 = ~31.75 inches  (25 holes, wide base)
+C_1x5x35 = ~44.45 inches  (35 holes, wide tall)
+U_2x2x20 = ~25.4 inches   (20 holes, rigid U-channel)
+
+BOM COMPONENTS (Default)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✓ C-channel 1×2×35 (upright)
+✓ C-channel 1×5×35 (arm)
+✓ 12T gear (motor)
+✓ 36T gear (upright)
+✓ Capped shaft (pivot)
+✓ Steel plate (base)
+✓ V5 Smart Motor (red)
+
+FEATURES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✓ Uses ONLY existing VEX parts
+✓ Fully parameterized
+✓ Starts at safe lowest position
+✓ Visualize at max height for clearance check
+✓ Automatic BOM generation
+✓ Mounts to any robot chassis
+✓ Adjustable gearing for torque/speed
+✓ Red motor for lifting
+
+FILES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+examples/swing_arm.py               Source code
+SWING_ARM_README.md                 Full documentation
+SWING_ARM_GUIDE.md                  Parameter reference
+build/swing_arm_*.scad              Example configurations
+
+TIPS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+• Start with default configuration - it's well-tuned
+• Always test at rotation_angle=90 to check clearances
+• Use C_1x5 for wider, more stable base
+• Use U_2x2 for maximum rigidity
+• Higher gear ratio = more torque but slower speed
+• Plan motor and sensor cable routing
+• Verify gear mesh alignment during assembly
+• Use washers for proper gear spacing
+
+DOCUMENTATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+See SWING_ARM_README.md for comprehensive guide
+See SWING_ARM_GUIDE.md for detailed parameters
+
+╚════════════════════════════════════════════════════════════════════════════╝
